@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Video English Study</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: #18342b; color: #182923; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+form { width: min(380px, 100%); padding: 26px; border-radius: 18px; background: #fffdf8; }
+h1 { margin: 0 0 18px; font: 500 1.6rem/1.2 Georgia, serif; }
+label { display: block; font-weight: 650; }
+input[type="password"] { display: block; width: 100%; margin: 6px 0 14px; padding: 12px; border: 1px solid #b9c8bd; border-radius: 9px; background: #fff; font: inherit; }
+.remember { display: flex; align-items: center; gap: 9px; font-weight: 400; }
+.remember input { width: 20px; height: 20px; accent-color: #214d3d; }
+button { width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 9px; background: #214d3d; color: #fff; font: inherit; font-weight: 650; }
+button:disabled { opacity: .6; }
+:focus-visible { outline: 3px solid #a64d24; outline-offset: 2px; }
+#status { min-height: 1.5em; margin: 12px 0 0; color: #9c3d17; }
+</style>
+</head>
+<body>
+<form id="unlock">
+  <h1>Trang học riêng</h1>
+  <label for="password">Mật khẩu</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <label class="remember"><input id="remember" type="checkbox" checked> Ghi nhớ trên thiết bị này</label>
+  <button id="submit">Mở trang</button>
+  <p id="status" role="alert"></p>
+</form>
+<noscript>Bật JavaScript để mở trang.</noscript>
+<script id="locked" type="application/json">{"salt":"vknJIphhPJJYFaWJ1kZqiQ==","iterations":600000,"iv":"ZBk5mCAlakvVRC9m","data":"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"}</script>
+<script>
+"use strict";
+(() => { // Bọc trong hàm vì trang được mở khóa dùng chung cửa sổ, tránh trùng tên biến.
+  const STORE = "video-english-study:key";
+  const byId = (id) => document.getElementById(id);
+  const locked = JSON.parse(byId("locked").textContent);
+  const toBytes = (text) => Uint8Array.from(atob(text), (char) => char.charCodeAt(0));
+  const toText = (bytes) => btoa(String.fromCharCode(...bytes));
+
+  async function deriveKey(password) {
+    const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: "SHA-256", salt: toBytes(locked.salt), iterations: locked.iterations }, material, 256));
+  }
+
+  async function decrypt(keyBytes) {
+    const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: toBytes(locked.iv) }, key, toBytes(locked.data));
+    return new TextDecoder().decode(plain);
+  }
+
+  async function show(html) {
+    // Ghi đè khi trang chưa tải xong thì nội dung bị nối thêm vào khung mật khẩu thay vì thay thế nó.
+    if (document.readyState !== "complete") await new Promise((done) => addEventListener("load", done, { once: true }));
+    document.open();
+    document.write(html);
+    document.close();
+  }
+
+  function readSaved() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE));
+      return saved?.salt === locked.salt ? toBytes(saved.key) : null;
+    } catch { return null; }
+  }
+
+  function save(keyBytes) {
+    try { localStorage.setItem(STORE, JSON.stringify({ salt: locked.salt, key: toText(keyBytes) })); }
+    catch { /* Trình duyệt chặn lưu trữ: lần sau nhập lại mật khẩu. */ }
+  }
+
+  byId("unlock").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    byId("submit").disabled = true;
+    byId("status").textContent = "";
+    try {
+      const keyBytes = await deriveKey(byId("password").value.trim());
+      const html = await decrypt(keyBytes);
+      if (byId("remember").checked) save(keyBytes);
+      show(html);
+    } catch (error) {
+      byId("status").textContent = error.name === "OperationError" ? "Mật khẩu chưa đúng." : "Không mở được trang: " + error.message;
+      byId("submit").disabled = false;
+      byId("password").select();
+    }
+  });
+
+  const saved = readSaved();
+  if (saved) decrypt(saved).then(show, () => localStorage.removeItem(STORE));
+})();
+</script>
+</body>
+</html>
